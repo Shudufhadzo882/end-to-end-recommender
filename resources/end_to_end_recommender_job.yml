@@ -1,0 +1,44 @@
+resources:
+  jobs:
+    end_to_end_recommender_pipeline:
+      name: "End-to-End Recommender Pipeline"
+      tasks:
+        - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/shudulesley@gmail.com/end_to_end_recommender/src/00_ingest_to_bronze.py
+            source: WORKSPACE
+
+        - task_key: silver_layer
+          depends_on:
+            - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/shudulesley@gmail.com/end_to_end_recommender/src/02_silver_simple.py
+            source: WORKSPACE
+
+        - task_key: als_model
+          depends_on:
+            - task_key: silver_layer
+          notebook_task:
+            notebook_path: /Workspace/Users/shudulesley@gmail.com/end_to_end_recommender/src/03_als_implicit.py
+            source: WORKSPACE
+
+        - task_key: model_serving
+          depends_on:
+            - task_key: als_model
+          notebook_task:
+            notebook_path: /Workspace/Users/shudulesley@gmail.com/end_to_end_recommender/src/05_model_serving.py
+            source: WORKSPACE
+
+        - task_key: genai_explanations
+          depends_on:
+            - task_key: als_model
+          notebook_task:
+            notebook_path: /Workspace/Users/shudulesley@gmail.com/end_to_end_recommender/src/06_genai_explanations.py
+            source: WORKSPACE
+
+        - task_key: streaming_pipeline
+          depends_on:
+            - task_key: als_model
+          notebook_task:
+            notebook_path: /Workspace/Users/shudulesley@gmail.com/end_to_end_recommender/src/07_streaming_pipeline.py
+            source: WORKSPACE

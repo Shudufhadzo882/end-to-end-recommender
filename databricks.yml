@@ -1,0 +1,19 @@
+# databricks.yml
+bundle:
+  name: end_to_end_recommender
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-4650cca9-5f73.cloud.databricks.com/
+      profile: End to End Recommender
+
+  prod:
+    mode: production
+    # workspace:
+    #   host: https://<your-workspace-url>

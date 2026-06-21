@@ -1,0 +1,49 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.env
+.venv
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Databricks
+.databricks/
+
+# Secrets / Credentials
+*.env
+secrets.yml
+*.pem
+*.key
+
+# Temp files
+*.zip
+*.log
+*.tmp
+ml-25m.zip
+/tmp/
+
+# Large datasets — do not commit raw data to git
+ml-25m/
+data/
+datasets/
+
+# Notebook checkpoints
+.ipynb_checkpoints/

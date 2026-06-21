@@ -1,0 +1,14 @@
+{
+    "cluster_name": "end-to-end-recommender",
+    "spark_version": "14.3.x-scala2.12",
+    "node_type_id": "Standard_DS3_v2",
+    "autoscale": {
+        "min_workers": 1,
+        "max_workers": 4
+    },
+    "spark_conf": {
+        "spark.databricks.delta.optimizeWrite.enabled": "true",
+        "spark.databricks.delta.autoCompact.enabled": "true",
+        "spark.sql.adaptive.enabled": "true"
+    }
+}
